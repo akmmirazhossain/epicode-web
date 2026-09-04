@@ -77,7 +77,7 @@ export function FeaturedProduct() {
 
                     <div className="p-3 rounded-xl bg-primary/10 border border-primary/20">
                       <div className="text-[10px] font-mono text-primary font-bold uppercase mb-1">
-                        Today's Lunch
+                        Today&apos;s Lunch
                       </div>
                       <div className="text-xs font-bold text-white mb-1">Premium Beef Tehari</div>
                       <div className="text-[10px] text-white/60">Dispatched · ETA 1:15 PM</div>

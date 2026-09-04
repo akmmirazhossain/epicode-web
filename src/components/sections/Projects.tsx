@@ -12,8 +12,8 @@ export function Projects() {
       tags: ["Next.js", "Strapi", "Mysql"],
       icon: <Wifi className="w-4 h-4 text-primary" />,
       mockup: (
-        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl relative">
-          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0 absolute top-0 w-full z-10">
+        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
+          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0">
             <div className="w-2 h-2 rounded-full bg-red-500/70" />
             <div className="w-2 h-2 rounded-full bg-yellow-500/70" />
             <div className="w-2 h-2 rounded-full bg-green-500/70" />
@@ -21,12 +21,37 @@ export function Projects() {
               mazeda.net
             </span>
           </div>
-          <div className="flex-1 w-full h-full pt-7 overflow-hidden">
-            <img 
-              src="/mazeda-screenshot.png" 
-              alt="Mazeda Networks Screenshot" 
-              className="w-full h-full object-cover object-top"
-            />
+          <div className="flex-1 p-3.5 flex flex-col justify-between bg-gradient-to-b from-[#11141B] to-[#0A0C10]">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="text-[10px] font-mono text-white/80 font-semibold">Optical Gigabit Fiber</span>
+              </div>
+              <span className="text-[9px] font-mono text-primary font-bold px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
+                1 Gbps Link
+              </span>
+            </div>
+            <div className="grid grid-cols-3 gap-2 my-1">
+              <div className="rounded-md bg-white/5 border border-white/10 p-2 flex flex-col">
+                <span className="text-[8px] font-mono text-white/50">Speed</span>
+                <span className="text-xs font-bold text-white mt-0.5">100 Mbps</span>
+                <span className="text-[8px] text-emerald-400 font-mono">Low Ping</span>
+              </div>
+              <div className="rounded-md bg-white/5 border border-primary/20 p-2 flex flex-col">
+                <span className="text-[8px] font-mono text-white/50">Uptime</span>
+                <span className="text-xs font-bold text-primary mt-0.5">99.98%</span>
+                <span className="text-[8px] text-white/60 font-mono">Fiber Ring</span>
+              </div>
+              <div className="rounded-md bg-white/5 border border-white/10 p-2 flex flex-col">
+                <span className="text-[8px] font-mono text-white/50">Coverage</span>
+                <span className="text-xs font-bold text-white mt-0.5">3 Regions</span>
+                <span className="text-[8px] text-white/60 font-mono">24/7 Care</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-[9px] font-mono text-white/40 pt-1 border-t border-white/5">
+              <span>Backbone: Dhaka · Gazipur · Tangail</span>
+              <span className="text-emerald-400 font-mono">Online</span>
+            </div>
           </div>
         </div>
       ),

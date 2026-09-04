@@ -87,32 +87,6 @@ export function OurUniqueness() {
           <div className="absolute right-10 bottom-1/4 w-[600px] h-[600px] bg-[radial-gradient(circle,_rgba(20,108,148,0.22)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
           <div className="absolute left-1/3 top-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-[radial-gradient(circle,_rgba(94,212,253,0.12)_0%,_transparent_70%)] blur-[90px] pointer-events-none z-0" />
 
-          {/* Section Header Bar */}
-          <div className="absolute top-6 md:top-8 left-0 right-0 max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between z-20 pointer-events-none">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="font-mono text-[11px] font-semibold tracking-widest uppercase text-white/80">
-                Our Uniqueness
-              </span>
-            </div>
-
-            {/* Step Progress Indicator Dots */}
-            <div className="hidden sm:flex items-center gap-2 pointer-events-auto">
-              {steps.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`Step ${idx + 1}`}
-                  onClick={() => setActiveStep(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeStep === idx
-                      ? "w-8 bg-primary shadow-[0_0_8px_#19A7CE]"
-                      : "w-3 bg-white/20 hover:bg-white/40"
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
 
           {/* Main Stage Content */}
           <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full relative z-10 pt-12 lg:pt-0">
@@ -140,23 +114,19 @@ export function OurUniqueness() {
                     >
                       <div className="flex items-center justify-between pb-3 border-b border-white/10">
                         <div>
-                          <div className="text-[10px] font-mono uppercase text-primary tracking-wider">
-                            Audit Engine
-                          </div>
-                          <div className="text-sm font-bold text-white">System Diagnostics</div>
+                          <div className="h-2 w-16 bg-primary/40 rounded-full mb-1.5 animate-pulse" />
+                          <div className="h-3 w-28 bg-white/20 rounded-full" />
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-primary/20 text-primary text-[10px] font-mono font-semibold border border-primary/30">
-                          LIVE
-                        </span>
+                        <div className="h-4 w-10 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+                        </div>
                       </div>
 
                       <div className="mt-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between">
                         <div>
-                          <div className="text-[11px] text-white/50">Overall Health Score</div>
-                          <div className="text-2xl font-extrabold text-white flex items-baseline gap-1">
-                            98<span className="text-xs text-primary font-normal">%</span>
-                          </div>
-                          <div className="text-[10px] text-emerald-400 font-mono mt-0.5">+14% vs. legacy</div>
+                          <div className="h-2 w-24 bg-white/10 rounded-full mb-2" />
+                          <div className="h-6 w-16 bg-white/25 rounded-md" />
+                          <div className="h-2 w-14 bg-emerald-400/30 rounded-full mt-1.5" />
                         </div>
 
                         {/* Circular SVG Gauge */}
@@ -184,18 +154,10 @@ export function OurUniqueness() {
                       </div>
 
                       <div className="mt-auto pt-2 flex flex-wrap gap-1.5">
-                        <span className="px-2 py-0.5 rounded bg-primary/10 border border-primary/20 text-[10px] text-primary font-mono">
-                          Next.js 14
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-white/70 font-mono">
-                          NestJS
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-white/70 font-mono">
-                          Postgres
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[10px] text-white/70 font-mono">
-                          Redis
-                        </span>
+                        <div className="h-4 w-14 rounded bg-primary/10 border border-primary/20" />
+                        <div className="h-4 w-11 rounded bg-white/5 border border-white/10" />
+                        <div className="h-4 w-12 rounded bg-white/5 border border-white/10" />
+                        <div className="h-4 w-10 rounded bg-white/5 border border-white/10" />
                       </div>
                     </div>
 
@@ -209,57 +171,43 @@ export function OurUniqueness() {
                     >
                       <div className="flex items-center justify-between pb-3 border-b border-white/10">
                         <div>
-                          <div className="text-[10px] font-mono uppercase text-secondary tracking-wider">
-                            Design System
-                          </div>
-                          <div className="text-sm font-bold text-white">Brand DNA Tokens</div>
+                          <div className="h-2 w-16 bg-secondary/40 rounded-full mb-1.5 animate-pulse" />
+                          <div className="h-3 w-24 bg-white/20 rounded-full" />
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/80 text-[10px] font-mono">
-                          v3.2
-                        </span>
+                        <div className="h-4 w-8 rounded-full bg-white/10" />
                       </div>
 
                       <div className="mt-3 p-3 rounded-2xl bg-white/[0.04] border border-white/10">
-                        <div className="text-[10px] font-mono text-white/40 uppercase mb-2">
-                          Color Swatches
-                        </div>
+                        <div className="h-2 w-20 bg-white/10 rounded-full mb-2.5" />
                         <div className="grid grid-cols-4 gap-2">
                           <div className="flex flex-col items-center gap-1">
                             <div className="w-full h-8 rounded-lg bg-[#19A7CE] border border-white/20" />
-                            <span className="text-[9px] font-mono text-white/60">Primary</span>
+                            <div className="h-1.5 w-7 bg-white/15 rounded-full mt-0.5" />
                           </div>
                           <div className="flex flex-col items-center gap-1">
                             <div className="w-full h-8 rounded-lg bg-[#146C94] border border-white/20" />
-                            <span className="text-[9px] font-mono text-white/60">Deep</span>
+                            <div className="h-1.5 w-7 bg-white/15 rounded-full mt-0.5" />
                           </div>
                           <div className="flex flex-col items-center gap-1">
                             <div className="w-full h-8 rounded-lg bg-[#ffb871] border border-white/20" />
-                            <span className="text-[9px] font-mono text-white/60">Accent</span>
+                            <div className="h-1.5 w-7 bg-white/15 rounded-full mt-0.5" />
                           </div>
                           <div className="flex flex-col items-center gap-1">
                             <div className="w-full h-8 rounded-lg bg-[#0F1416] border border-white/20" />
-                            <span className="text-[9px] font-mono text-white/60">Canvas</span>
+                            <div className="h-1.5 w-7 bg-white/15 rounded-full mt-0.5" />
                           </div>
                         </div>
                       </div>
 
-                      <div className="mt-3 p-3 rounded-xl bg-white/[0.03] border border-white/5 space-y-1">
-                        <div className="text-[10px] font-mono text-white/40 uppercase">
-                          Typography Specimen
-                        </div>
-                        <div className="text-sm font-bold text-white tracking-tight">
-                          Geist Sans · Display 700
-                        </div>
-                        <div className="text-[11px] font-mono text-primary">
-                          JetBrains Mono · Code 500
-                        </div>
+                      <div className="mt-3 p-3 rounded-xl bg-white/[0.03] border border-white/5 space-y-2">
+                        <div className="h-2 w-24 bg-white/10 rounded-full" />
+                        <div className="h-3.5 w-36 bg-white/25 rounded-full" />
+                        <div className="h-2.5 w-28 bg-primary/30 rounded-full" />
                       </div>
 
                       <div className="mt-auto p-3.5 rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/20 backdrop-blur-md shadow-xl">
                         <div className="flex items-center justify-between mb-2">
-                          <span className="text-[11px] font-semibold text-white">
-                            Custom Component
-                          </span>
+                          <div className="h-2.5 w-20 bg-white/25 rounded-full" />
                           <Palette className="w-4 h-4 text-primary" />
                         </div>
                         <div className="h-2 w-3/4 bg-white/20 rounded mb-1.5" />
@@ -277,14 +225,12 @@ export function OurUniqueness() {
                     >
                       <div className="flex items-center justify-between pb-3 border-b border-white/10">
                         <div>
-                          <div className="text-[10px] font-mono uppercase text-tertiary tracking-wider">
-                            Workflow AI
-                          </div>
-                          <div className="text-sm font-bold text-white">Autonomous Pipeline</div>
+                          <div className="h-2 w-16 bg-amber-400/40 rounded-full mb-1.5 animate-pulse" />
+                          <div className="h-3 w-28 bg-white/20 rounded-full" />
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-semibold border border-emerald-500/30">
-                          RUNNING
-                        </span>
+                        <div className="h-4 w-12 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        </div>
                       </div>
 
                       <div className="mt-3 space-y-2">
@@ -294,13 +240,11 @@ export function OurUniqueness() {
                               <Sparkles className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <div className="text-xs font-semibold text-white">Webhook Ingest</div>
-                              <div className="text-[10px] font-mono text-white/40">
-                                Event: order.created
-                              </div>
+                              <div className="h-2.5 w-20 bg-white/25 rounded-full mb-1.5" />
+                              <div className="h-2 w-24 bg-white/10 rounded-full" />
                             </div>
                           </div>
-                          <span className="text-[9px] font-mono text-emerald-400">Triggered</span>
+                          <div className="h-3 w-10 bg-emerald-400/20 border border-emerald-400/30 rounded-full" />
                         </div>
 
                         <div className="flex justify-center -my-1">
@@ -313,17 +257,11 @@ export function OurUniqueness() {
                               <Bot className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <div className="text-xs font-semibold text-amber-200">
-                                Epicode AI Agent
-                              </div>
-                              <div className="text-[10px] font-mono text-amber-300/70">
-                                Structured JSON Extract
-                              </div>
+                              <div className="h-2.5 w-22 bg-amber-200/30 rounded-full mb-1.5" />
+                              <div className="h-2 w-28 bg-amber-300/20 rounded-full" />
                             </div>
                           </div>
-                          <span className="text-[9px] font-mono text-amber-300 animate-pulse">
-                            0.42s
-                          </span>
+                          <div className="h-3 w-8 bg-amber-300/20 border border-amber-300/30 rounded-full animate-pulse" />
                         </div>
 
                         <div className="flex justify-center -my-1">
@@ -336,21 +274,17 @@ export function OurUniqueness() {
                               <ArrowRight className="w-3.5 h-3.5" />
                             </div>
                             <div>
-                              <div className="text-xs font-semibold text-white">
-                                Sync DB & Slack
-                              </div>
-                              <div className="text-[10px] font-mono text-white/40">
-                                PostgreSQL committed
-                              </div>
+                              <div className="h-2.5 w-20 bg-white/25 rounded-full mb-1.5" />
+                              <div className="h-2 w-24 bg-white/10 rounded-full" />
                             </div>
                           </div>
-                          <span className="text-[9px] font-mono text-emerald-400">Synced</span>
+                          <div className="h-3 w-10 bg-emerald-400/20 border border-emerald-400/30 rounded-full" />
                         </div>
                       </div>
 
-                      <div className="mt-auto p-2.5 rounded-xl bg-black/60 border border-white/5 font-mono text-[10px] space-y-1">
-                        <div className="text-white/40">$ pipeline.exec() OK</div>
-                        <div className="text-primary">&gt; 12,480 cycles automated today</div>
+                      <div className="mt-auto p-2.5 rounded-xl bg-black/60 border border-white/5 space-y-1.5">
+                        <div className="h-2 w-24 bg-white/15 rounded-full" />
+                        <div className="h-2 w-36 bg-primary/30 rounded-full" />
                       </div>
                     </div>
 
@@ -364,35 +298,31 @@ export function OurUniqueness() {
                     >
                       <div className="flex items-center justify-between pb-3 border-b border-white/10">
                         <div>
-                          <div className="text-[10px] font-mono uppercase text-emerald-400 tracking-wider">
-                            Engineering SLA
-                          </div>
-                          <div className="text-sm font-bold text-white">Continuous Partner</div>
+                          <div className="h-2 w-16 bg-emerald-400/40 rounded-full mb-1.5 animate-pulse" />
+                          <div className="h-3 w-28 bg-white/20 rounded-full" />
                         </div>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
-                          24/7 Sentry
-                        </span>
+                        <div className="h-4 w-12 rounded-full bg-emerald-500/20 border border-emerald-500/30" />
                       </div>
 
                       <div className="mt-3 p-3 rounded-2xl bg-[#161f26] border border-cyan-500/30">
-                        <div className="flex items-center gap-2 mb-1.5">
+                        <div className="flex items-center gap-2 mb-2">
                           <span className="w-2 h-2 rounded-full bg-primary" />
-                          <span className="text-[11px] font-bold text-white">
-                            #epicode-dedicated-eng
-                          </span>
-                          <span className="text-[9px] font-mono text-white/40 ml-auto">Now</span>
+                          <div className="h-2.5 w-28 bg-white/25 rounded-full" />
+                          <div className="h-2 w-6 bg-white/15 rounded-full ml-auto" />
                         </div>
-                        <div className="text-[11px] text-white/80 leading-relaxed">
-                          "Deployed v2.8.4 latency patch to us-east cluster. Latency dropped to 14ms. All green."
+                        <div className="space-y-1.5">
+                          <div className="h-2 w-full bg-white/20 rounded-full" />
+                          <div className="h-2 w-4/5 bg-white/15 rounded-full" />
+                          <div className="h-2 w-3/5 bg-white/10 rounded-full" />
                         </div>
                       </div>
 
-                      <div className="mt-auto pt-2 flex items-center justify-between text-[11px] font-mono text-white/60">
+                      <div className="mt-auto pt-2 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                          Standby: 3 Active
+                          <div className="h-2 w-20 bg-white/20 rounded-full" />
                         </span>
-                        <span className="text-primary font-semibold">Tier-1 SLA</span>
+                        <div className="h-2.5 w-14 bg-primary/30 rounded-full" />
                       </div>
                     </div>
                   </div>
@@ -401,6 +331,11 @@ export function OurUniqueness() {
 
               {/* Column B: Interactive Story Content Swapping */}
               <div className="lg:col-span-6 flex flex-col justify-center order-1 lg:order-2">
+                {/* Section Title */}
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-6">
+                  Our Uniqueness
+                </h2>
+
                 {/* Clickable Stage Selector Tabs for Quick Interactivity */}
                 <div className="flex items-center gap-2 mb-6 sm:mb-8 overflow-x-auto pb-2">
                   {steps.map((step, idx) => (
