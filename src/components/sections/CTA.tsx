@@ -1,0 +1,158 @@
+import React, { useState } from "react";
+import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
+import { Button } from "@/src/components/ui/button";
+import { Input } from "@/src/components/ui/input";
+
+export function CTA() {
+  const [referenceUrl, setReferenceUrl] = useState("");
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setStatus("submitting");
+    setTimeout(() => {
+      setStatus("success");
+      setTimeout(() => {
+        setStatus("idle");
+        setReferenceUrl("");
+        setEmail("");
+      }, 5000);
+    }, 1000);
+  };
+
+  const inspirationChips = [
+    { label: "Fintech Dashboard", val: "https://stripe.com" },
+    { label: "SaaS Landing", val: "https://linear.app" },
+    { label: "Mobile iOS App", val: "iOS Health & Activity Tracker" },
+    { label: "AI Platform", val: "AI Generative Workflow Platform" },
+  ];
+
+  return (
+    <section className="py-24 sm:py-32 relative overflow-hidden bg-black" id="contact">
+      {/* Background Glows */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[radial-gradient(ellipse_at_center,_rgba(25,167,206,0.16)_0%,_rgba(20,108,148,0.08)_40%,_transparent_70%)] blur-[140px] pointer-events-none z-0" />
+      <div className="absolute right-10 top-12 w-[400px] h-[400px] bg-[radial-gradient(circle,_rgba(94,212,253,0.12)_0%,_transparent_65%)] blur-[100px] pointer-events-none z-0" />
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+        <div className="relative max-w-4xl mx-auto rounded-[2.5rem] p-8 sm:p-12 md:p-16 bg-gradient-to-b from-[#141b22]/80 via-[#0e141a]/90 to-[#0a0f13]/95 backdrop-blur-2xl border border-cyan-500/30 shadow-[0_20px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(25,167,206,0.15)] overflow-hidden">
+          {/* Inner Highlight Glow */}
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[450px] h-[220px] bg-primary/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-cyan-400/[0.03] pointer-events-none" />
+
+          <div className="relative z-10 text-center flex flex-col items-center">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-primary mb-6 shadow-[0_0_15px_rgba(25,167,206,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_6px_#19A7CE]" />
+              <span className="font-mono text-xs font-semibold tracking-widest uppercase text-white/90">
+                Rapid Estimation & Feasibility
+              </span>
+            </div>
+
+            {/* Headline */}
+            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-5 max-w-2xl">
+              Want to have a website or app of your own?
+            </h2>
+
+            {/* Subheadline */}
+            <p className="text-on-surface-variant text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-10 text-white/70">
+              Share your reference URL and email. Our engineering leads will review the architecture and send a technical scope and quote within 24 hours.
+            </p>
+
+            {/* Interactive Form */}
+            <form onSubmit={handleSubmit} className="w-full max-w-2xl flex flex-col gap-4">
+              <div className="p-2 sm:p-2.5 rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl shadow-inner flex flex-col gap-2.5 focus-within:border-primary/50 transition-all duration-300">
+                {/* Reference URL Input */}
+                <div className="flex items-center gap-3 px-4 py-1 rounded-xl bg-white/[0.03] border border-white/5 focus-within:border-cyan-500/40 focus-within:bg-white/[0.05] transition-all">
+                  <Link2 className="w-5 h-5 text-primary shrink-0" />
+                  <Input
+                    type="text"
+                    value={referenceUrl}
+                    onChange={(e) => setReferenceUrl(e.target.value)}
+                    placeholder="A website/app just like... (e.g. stripe.com, linear.app, or your competitor)"
+                    className="border-0 bg-transparent px-0 py-2 focus:ring-0 focus:border-0 shadow-none text-sm sm:text-base placeholder:text-white/40"
+                  />
+                </div>
+
+                {/* Email Input & Submit Button Row */}
+                <div className="flex flex-col sm:flex-row gap-2.5 items-stretch">
+                  <div className="flex-1 flex items-center gap-3 px-4 py-1 rounded-xl bg-white/[0.03] border border-white/5 focus-within:border-cyan-500/40 focus-within:bg-white/[0.05] transition-all">
+                    <Mail className="w-5 h-5 text-primary shrink-0" />
+                    <Input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Enter your work email"
+                      className="border-0 bg-transparent px-0 py-2 focus:ring-0 focus:border-0 shadow-none text-sm sm:text-base placeholder:text-white/40"
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    variant="default"
+                    size="lg"
+                    disabled={status === "submitting"}
+                    className="shrink-0 gap-2.5 rounded-xl font-semibold shadow-[0_8px_25px_rgba(25,167,206,0.35)] hover:shadow-[0_12px_32px_rgba(25,167,206,0.55)] cursor-pointer"
+                  >
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Analyzing...</span>
+                      </>
+                    ) : status === "success" ? (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                        <span>Sent! Check Inbox Soon</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Request a Quote</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Quick Inspiration Chips */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <span className="text-xs font-mono text-white/40 mr-1">Quick inspiration:</span>
+                {inspirationChips.map((chip, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setReferenceUrl(chip.val)}
+                    className="px-3 py-1 rounded-lg bg-white/5 hover:bg-primary/20 hover:border-primary/40 border border-white/10 text-white/70 hover:text-white text-xs font-mono transition-all cursor-pointer"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+            </form>
+
+            {/* Trust Micro-Copy */}
+            <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm font-mono text-white/50">
+              <span className="flex items-center gap-1.5">
+                <Lock className="w-4 h-4 text-primary" />
+                NDA protected
+              </span>
+              <span className="w-1 h-1 rounded-full bg-white/20" />
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-primary" />
+                24-hour turnaround
+              </span>
+              <span className="w-1 h-1 rounded-full bg-white/20" />
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                No spam ever
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

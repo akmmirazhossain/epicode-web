@@ -1,0 +1,6 @@
+{
+  "name": "Epicode IT",
+  "description": "Code the Unimagined. High-performance websites, mobile apps, and backend systems built to outpace your competitors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
