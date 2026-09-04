@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from "react";
 import { CloudflareImage } from "@/src/components/ui/cloudflare-image";
 import { Button } from "@/src/components/ui/button";

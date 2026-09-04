@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from "react";
 import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/src/components/ui/button";

@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { ArrowRight, ChevronRight, Search, Zap, Compass, Home, LayoutGrid, Bell, User, Lock, ShoppingBag, Heart, SlidersHorizontal, Plus, Sparkles } from "lucide-react";
 import { Badge } from "@/src/components/ui/badge";

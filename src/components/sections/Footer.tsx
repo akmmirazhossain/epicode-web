@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Mail, Phone, Share2 } from "lucide-react";
 import { CloudflareImage } from "@/src/components/ui/cloudflare-image";

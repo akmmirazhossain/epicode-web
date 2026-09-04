@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, useRef } from "react";
 import { CheckCircle2, Verified, Palette, Bot, Activity, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 import { Badge } from "@/src/components/ui/badge";
