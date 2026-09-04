@@ -196,7 +196,7 @@ export function Hero() {
                   </div>
 
                   {/* Bottom Footer Strip Skeleton */}
-                  <div className="mt-1.5 pt-2 border-t border-white/5 flex items-center justify-between">
+                  <div className="mt-1.5 pt-2 border-t border-b border-white/5 pb-2 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                       <div className="h-1.5 w-28 sm:w-36 bg-white/30 rounded" />

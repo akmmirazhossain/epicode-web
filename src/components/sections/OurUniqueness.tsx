@@ -181,33 +181,6 @@ export function OurUniqueness() {
                         </div>
                       </div>
 
-                      <div className="mt-3 space-y-2">
-                        <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
-                          Active Services (14/14)
-                        </div>
-                        <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                            <span className="text-xs font-mono text-white/90">Next.js Edge</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-white/40">18ms p99</span>
-                        </div>
-                        <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                            <span className="text-xs font-mono text-white/90">NestJS Core API</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-white/40">24ms p99</span>
-                        </div>
-                        <div className="p-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                            <span className="text-xs font-mono text-white/90">PostgreSQL Pool</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-white/40">Zero locks</span>
-                        </div>
-                      </div>
-
                       <div className="mt-auto pt-2 flex flex-wrap gap-1.5">
                         <span className="px-2 py-0.5 rounded bg-primary/10 border border-primary/20 text-[10px] text-primary font-mono">
                           Next.js 14
@@ -397,33 +370,6 @@ export function OurUniqueness() {
                         <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
                           24/7 Sentry
                         </span>
-                      </div>
-
-                      <div className="mt-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <div className="text-[10px] font-mono text-white/40 uppercase">
-                              30-Day Availability
-                            </div>
-                            <div className="text-2xl font-black text-white mt-0.5">
-                              99.99<span className="text-xs text-emerald-400 font-normal">%</span>
-                            </div>
-                          </div>
-                          <div className="px-2 py-1 rounded bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono">
-                            Zero Incidents
-                          </div>
-                        </div>
-
-                        <div className="flex items-end gap-1 h-8 mt-3 pt-1">
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-[92%] rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                          <div className="flex-1 bg-emerald-400/80 h-full rounded-sm" />
-                        </div>
                       </div>
 
                       <div className="mt-3 p-3 rounded-2xl bg-[#161f26] border border-cyan-500/30">

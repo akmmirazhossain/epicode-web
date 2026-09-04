@@ -43,14 +43,6 @@ export function CTA() {
           <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-cyan-400/[0.03] pointer-events-none" />
 
           <div className="relative z-10 text-center flex flex-col items-center">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-primary mb-6 shadow-[0_0_15px_rgba(25,167,206,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_6px_#19A7CE]" />
-              <span className="font-mono text-xs font-semibold tracking-widest uppercase text-white/90">
-                Rapid Estimation & Feasibility
-              </span>
-            </div>
-
             {/* Headline */}
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-5 max-w-2xl">
               Want to have a website or app of your own?
@@ -115,21 +107,6 @@ export function CTA() {
                     )}
                   </Button>
                 </div>
-              </div>
-
-              {/* Quick Inspiration Chips */}
-              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                <span className="text-xs font-mono text-white/40 mr-1">Quick inspiration:</span>
-                {inspirationChips.map((chip, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setReferenceUrl(chip.val)}
-                    className="px-3 py-1 rounded-lg bg-white/5 hover:bg-primary/20 hover:border-primary/40 border border-white/10 text-white/70 hover:text-white text-xs font-mono transition-all cursor-pointer"
-                  >
-                    {chip.label}
-                  </button>
-                ))}
               </div>
             </form>
 

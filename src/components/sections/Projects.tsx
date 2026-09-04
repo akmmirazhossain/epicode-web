@@ -9,11 +9,11 @@ export function Projects() {
       url: "https://mazeda.net",
       description:
         "Mazeda Networks is a fiber-optic ISP in Dhaka, Gazipur, and Tangail, offering home-to-corporate internet packages with 24x7 support and doorstep assistance.",
-      tags: ["Next.js", "Laravel", "PostgreSQL"],
+      tags: ["Next.js", "Strapi", "Mysql"],
       icon: <Wifi className="w-4 h-4 text-primary" />,
       mockup: (
-        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
-          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0">
+        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl relative">
+          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0 absolute top-0 w-full z-10">
             <div className="w-2 h-2 rounded-full bg-red-500/70" />
             <div className="w-2 h-2 rounded-full bg-yellow-500/70" />
             <div className="w-2 h-2 rounded-full bg-green-500/70" />
@@ -21,42 +21,23 @@ export function Projects() {
               mazeda.net
             </span>
           </div>
-          <div className="flex-1 p-3.5 flex flex-col justify-between bg-gradient-to-b from-[#0F1218] to-[#0A0C10]">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] font-mono text-white/80 font-medium">Fiber Optical Active</span>
-              </div>
-              <span className="text-[10px] font-mono text-primary font-bold">100 Mbps Dedicated</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 my-1">
-              <div className="bg-white/5 rounded-lg border border-white/5 p-2 flex flex-col">
-                <span className="text-[9px] font-mono text-white/40">Latency</span>
-                <span className="text-xs font-mono font-semibold text-emerald-400">2ms</span>
-              </div>
-              <div className="bg-white/5 rounded-lg border border-white/5 p-2 flex flex-col">
-                <span className="text-[9px] font-mono text-white/40">Uptime</span>
-                <span className="text-xs font-mono font-semibold text-white/90">99.98%</span>
-              </div>
-              <div className="bg-white/5 rounded-lg border border-white/5 p-2 flex flex-col">
-                <span className="text-[9px] font-mono text-white/40">Coverage</span>
-                <span className="text-xs font-mono font-semibold text-primary">Dhaka City</span>
-              </div>
-            </div>
-            <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden flex">
-              <div className="h-full w-4/5 bg-gradient-to-r from-primary to-emerald-400 rounded-full" />
-            </div>
+          <div className="flex-1 w-full h-full pt-7 overflow-hidden">
+            <img 
+              src="/mazeda-screenshot.png" 
+              alt="Mazeda Networks Screenshot" 
+              className="w-full h-full object-cover object-top"
+            />
           </div>
         </div>
       ),
     },
     {
-      title: "Wolf On Style",
+      title: "Wolfon Style",
       domain: "wolfonstyle.com",
       url: "https://wolfonstyle.com",
       description:
-        'Wolfon is a Bangladesh-based apparel manufacturer creating premium, comfortable, and durable clothing under the slogan "Strength In Every Stitch." Using carefully selected premium fabrics and strict quality control, they deliver reliable, stylish garments that offer excellent value and customer trust.',
-      tags: ["Shopify", "React", "Tailwind"],
+        "Wolfon is a Bangladesh-based apparel manufacturer producing premium, durable clothing with strict quality standards, offering reliable, stylish garments at excellent value.",
+      tags: ["Next.js", "Cloudflare", "Resend"],
       icon: <ShoppingBag className="w-4 h-4 text-primary" />,
       mockup: (
         <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
@@ -107,8 +88,8 @@ export function Projects() {
       domain: "ceramicgallery.com.bd",
       url: "https://ceramicgallery.com.bd",
       description:
-        "Architectural digital showroom and catalog for luxury ceramic tiles, designer sanitaryware, and living spaces with category search and quote inquiries.",
-      tags: ["Next.js", "Tailwind", "Strapi"],
+        "Ceramic Gallery is a trusted importer and supplier of premium tiles and sanitary products, serving architects, developers, contractors, and homeowners with contemporary, reliable designs for residential and commercial spaces.",
+      tags: ["Next.js", "Cloudflare", "Strapi"],
       icon: <Grid3X3 className="w-4 h-4 text-primary" />,
       mockup: (
         <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">

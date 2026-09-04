@@ -84,64 +84,11 @@ export function SocialProof() {
             </span>
           </div>
 
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight mb-5 leading-tight">
-            Our Happy Clients
-          </h2>
-
-          <p className="text-on-surface-variant text-base sm:text-lg lg:text-xl font-normal leading-relaxed">
-            Trusted by visionary founders and technology leaders building mission-critical software.
-          </p>
-        </div>
-      </div>
-
-      {/* Infinite Glow Marquee Strip */}
-      <div className="relative w-full overflow-hidden marquee-container py-4 select-none">
-        {/* Left and Right Gradient Masking */}
-        <div className="absolute top-0 left-0 bottom-0 w-24 sm:w-48 bg-gradient-to-r from-black via-black/80 to-transparent z-20 pointer-events-none" />
-        <div className="absolute top-0 right-0 bottom-0 w-24 sm:w-48 bg-gradient-to-l from-black via-black/80 to-transparent z-20 pointer-events-none" />
-
-        <div className="flex w-max animate-marquee marquee-track items-center gap-6 sm:gap-8">
-          {/* Loop Set 1 */}
-          {clients.map((client, idx) => (
-            <div
-              key={`c1-${idx}`}
-              className="client-logo-card flex items-center gap-3.5 px-6 sm:px-8 py-4 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl group cursor-pointer shrink-0 min-w-[210px] sm:min-w-[240px]"
-            >
-              {client.icon}
-              <div className="flex flex-col">
-                <span className="client-text font-sans text-base sm:text-lg font-bold text-white/80 tracking-wider transition-colors duration-300">
-                  {client.name}
-                </span>
-                <span className="text-[10px] font-mono text-white/40 tracking-widest uppercase">
-                  {client.tagline}
-                </span>
-              </div>
-            </div>
-          ))}
-
-          {/* Loop Set 2 (Duplicate for Seamless Scroll) */}
-          {clients.map((client, idx) => (
-            <div
-              key={`c2-${idx}`}
-              aria-hidden="true"
-              className="client-logo-card flex items-center gap-3.5 px-6 sm:px-8 py-4 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-xl group cursor-pointer shrink-0 min-w-[210px] sm:min-w-[240px]"
-            >
-              {client.icon}
-              <div className="flex flex-col">
-                <span className="client-text font-sans text-base sm:text-lg font-bold text-white/80 tracking-wider transition-colors duration-300">
-                  {client.name}
-                </span>
-                <span className="text-[10px] font-mono text-white/40 tracking-widest uppercase">
-                  {client.tagline}
-                </span>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 
       {/* Social Proof Metric & Spotlight Testimonial Strip */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10 mt-14 sm:mt-16">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 relative overflow-hidden bg-gradient-to-br from-[#12161b]/90 via-[#0e1216]/80 to-[#0a0d10]/95 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 

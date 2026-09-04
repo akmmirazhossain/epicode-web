@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { CloudflareImage } from "@/src/components/ui/cloudflare-image";
 import { Button } from "@/src/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileContactOpen, setMobileContactOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,23 +71,49 @@ export function Navbar() {
           </div>
 
           {/* Action CTA */}
-          <div className="hidden md:flex items-center gap-3 pointer-events-auto">
+          <div className="hidden md:flex items-center gap-3 pointer-events-auto relative group">
             <Button
               variant="outline"
               size="default"
-              onClick={() => {
-                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-              }}
+              className="cursor-default group-hover:bg-primary/10 group-hover:border-primary/50 group-hover:text-primary transition-all duration-300"
             >
               Get in Touch
             </Button>
+            
+            {/* Hover Dropdown Menu */}
+            <div className="absolute top-full right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50">
+              <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] p-2 flex flex-col gap-1 relative before:absolute before:-top-2 before:right-6 before:w-4 before:h-4 before:bg-[#0A0D10]/95 before:border-l before:border-t before:border-white/10 before:rotate-45">
+                <a 
+                  href="mailto:contact@epicodeit.com"
+                  className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors relative z-10"
+                >
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
+                  <span className="text-sm font-medium text-white/90">contact@epicodeit.com</span>
+                </a>
+                
+                <div className="h-px w-full bg-white/5 my-0.5 relative z-10" />
+                
+                <a 
+                  href="https://wa.me/8801700000000" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-[#25D366]/10 transition-colors relative z-10 group/wa"
+                >
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/wa:text-[#25D366]/70 transition-colors">WhatsApp</span>
+                  <span className="text-sm font-medium text-[#25D366]">+880 1700 000 000</span>
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Mobile Hamburger Button */}
           <button
             type="button"
             className="lg:hidden text-white p-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 pointer-events-auto"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => {
+              setMobileMenuOpen(!mobileMenuOpen);
+              if (mobileMenuOpen) setMobileContactOpen(false);
+            }}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -106,17 +133,39 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col gap-2">
               <Button
                 variant="default"
-                className="w-full justify-center"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
+                className="w-full justify-between items-center"
+                onClick={() => setMobileContactOpen(!mobileContactOpen)}
               >
-                Get in Touch
+                <span>Get in Touch</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileContactOpen ? 'rotate-180' : ''}`} />
               </Button>
+              
+              {mobileContactOpen && (
+                <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl p-2 flex flex-col gap-1 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <a 
+                    href="mailto:contact@epicodeit.com"
+                    className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors"
+                  >
+                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
+                    <span className="text-sm font-medium text-white/90">contact@epicodeit.com</span>
+                  </a>
+                  
+                  <div className="h-px w-full bg-white/5 my-0.5" />
+                  
+                  <a 
+                    href="https://wa.me/8801700000000" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-[#25D366]/10 transition-colors group/wa"
+                  >
+                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/wa:text-[#25D366]/70 transition-colors">WhatsApp</span>
+                    <span className="text-sm font-medium text-[#25D366]">+880 1700 000 000</span>
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         )}
