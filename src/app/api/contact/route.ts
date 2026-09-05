@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from 'resend';
+import { Resend } from "resend";
+
+export const runtime = "edge";
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,15 +9,21 @@ export async function POST(req: NextRequest) {
     const { email, referenceUrl, details } = body;
 
     // Validate email
-    if (!email || typeof email !== "string" || !email.includes("@") || !email.includes(".")) {
+    if (
+      !email ||
+      typeof email !== "string" ||
+      !email.includes("@") ||
+      !email.includes(".")
+    ) {
       return NextResponse.json(
         { success: false, error: "Please provide a valid work email address." },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     const cleanEmail = email.trim().toLowerCase();
-    const cleanRef = typeof referenceUrl === "string" ? referenceUrl.trim() : "";
+    const cleanRef =
+      typeof referenceUrl === "string" ? referenceUrl.trim() : "";
     const cleanDetails = typeof details === "string" ? details.trim() : "";
     const recipientEmail = "hi@epicodeit.com";
     const apiKey = process.env.RESEND_API_KEY;
@@ -163,37 +171,43 @@ export async function POST(req: NextRequest) {
     if (apiKey) {
       const resend = new Resend(apiKey);
       const { data, error } = await resend.emails.send({
-        from: 'Epicode Website <hi@epicodeit.com>', // Requires verified domain on Resend
+        from: "Epicode Website <hi@epicodeit.com>", // Requires verified domain on Resend
         to: recipientEmail,
         subject: `[New Lead] Quote Request from ${cleanEmail}`,
         html: htmlContent,
         text: textContent,
-        replyTo: cleanEmail
+        replyTo: cleanEmail,
       });
 
       if (error) {
         console.error("[Contact API] Resend error:", error);
-        
+
         return NextResponse.json(
           {
             success: false,
-            error: error.message || "Resend email dispatch failed. Please verify your Resend API key.",
+            error:
+              error.message ||
+              "Resend email dispatch failed. Please verify your Resend API key.",
           },
-          { status: 500 }
+          { status: 500 },
         );
       }
 
-      console.log("[Contact API] Successfully dispatched email via Resend:", data);
+      console.log(
+        "[Contact API] Successfully dispatched email via Resend:",
+        data,
+      );
 
       return NextResponse.json({
         success: true,
-        message: "Your inquiry has been sent to hi@epicodeit.com! We will review and reply within 3 days.",
+        message:
+          "Your inquiry has been sent to hi@epicodeit.com! We will review and reply within 3 days.",
       });
     }
 
     // If RESEND_API_KEY is not yet configured, log the submission gracefully
     console.warn(
-      `[Contact API] RESEND_API_KEY environment variable is not set. Simulated delivery for:\nTo: ${recipientEmail}\nFrom: ${cleanEmail}\nRef: ${cleanRef}`
+      `[Contact API] RESEND_API_KEY environment variable is not set. Simulated delivery for:\nTo: ${recipientEmail}\nFrom: ${cleanEmail}\nRef: ${cleanRef}`,
     );
 
     return NextResponse.json({
@@ -207,10 +221,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: "An unexpected error occurred while processing your request. Please email us directly at hi@epicodeit.com.",
+        error:
+          "An unexpected error occurred while processing your request. Please email us directly at hi@epicodeit.com.",
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
-
