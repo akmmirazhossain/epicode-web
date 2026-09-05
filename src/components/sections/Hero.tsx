@@ -9,10 +9,11 @@ import { CloudflareImage } from "@/src/components/ui/cloudflare-image";
 export function Hero() {
   return (
     <header className="relative min-h-[90vh] flex items-center pt-24 sm:pt-28 pb-20 overflow-hidden bg-black">
-      {/* Atmospheric Background Radial Glows */}
-      <div className="absolute top-1/4 right-[25%] w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(225,120,30,0.38)_0%,_transparent_65%)] blur-[90px] pointer-events-none z-0" />
-      <div className="absolute -top-12 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,_rgba(30,130,240,0.32)_0%,_transparent_65%)] blur-[100px] pointer-events-none z-0" />
-      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[radial-gradient(circle,_rgba(240,110,40,0.22)_0%,_transparent_70%)] blur-[90px] pointer-events-none z-0" />
+      {/* Atmospheric Background Radial Glows (Static) */}
+      <div className="absolute top-1/4 right-[25%] w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(25,167,206,0.25)_0%,_transparent_65%)] blur-[90px] pointer-events-none z-0" />
+      <div className="absolute -top-12 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle,_rgba(20,108,148,0.32)_0%,_transparent_65%)] blur-[100px] pointer-events-none z-0" />
+      <div className="absolute bottom-10 right-10 w-[450px] h-[450px] bg-[radial-gradient(circle,_rgba(94,212,253,0.18)_0%,_transparent_70%)] blur-[90px] pointer-events-none z-0" />
+      <div className="absolute top-1/3 left-4 w-[380px] h-[380px] bg-[radial-gradient(circle,_rgba(25,167,206,0.12)_0%,_transparent_65%)] blur-[95px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10 w-full mt-12 sm:mt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -43,15 +44,15 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-4">
               {/* Primary Download / Action Button */}
               <Button
-                variant="primaryBlue"
+                variant="default"
                 size="lg"
-                className="gap-2.5 rounded-full text-base font-semibold cursor-pointer group"
+                className="gap-2.5 rounded-full text-base font-bold cursor-pointer group bg-gradient-to-r from-primary via-[#5ed4fd] to-secondary hover:from-[#5ed4fd] hover:to-primary text-[#020d18] shadow-[0_8px_25px_rgba(25,167,206,0.35)] hover:shadow-[0_12px_32px_rgba(25,167,206,0.55)] border border-cyan-300/40 transition-all duration-300"
                 onClick={() => {
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                <span>Start a Project</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <span className="text-[#020d18] font-bold">Start a Project</span>
+                <ArrowRight className="w-5 h-5 text-[#020d18] group-hover:translate-x-1 transition-transform stroke-[2.5]" />
               </Button>
 
               {/* Secondary Pill Button with White Circular Icon */}
@@ -68,10 +69,10 @@ export function Hero() {
           </div>
 
           {/* Right Column: Floating Mockups (E-Commerce Fashion Website + Companion Mobile App) */}
-          <div className="lg:col-span-6 xl:col-span-6 relative flex justify-center lg:justify-end items-center mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[620px] sm:max-w-[680px] h-[560px] sm:h-[620px] flex items-center justify-center phone-perspective select-none">
+          <div className="lg:col-span-6 xl:col-span-6 relative flex justify-center lg:justify-end items-center mt-6 lg:mt-0">
+            <div className="relative w-full max-w-[340px] sm:max-w-[500px] lg:max-w-[620px] h-[390px] sm:h-[480px] lg:h-[560px] flex items-center justify-center phone-perspective select-none">
               {/* E-Commerce Fashion Website UI Mockup Screen (Abstract Skeletons, No domain/logo) */}
-              <div className="absolute right-0 sm:right-2 top-2 sm:top-4 w-[350px] sm:w-[480px] md:w-[540px] h-[390px] sm:h-[460px] md:h-[490px] bg-[#12161c] rounded-2xl sm:rounded-3xl p-3 sm:p-4 border border-white/10 z-10 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] animate-float-delayed">
+              <div className="absolute right-0 sm:right-2 top-1 sm:top-4 w-[280px] sm:w-[420px] md:w-[480px] lg:w-[540px] h-[310px] sm:h-[400px] md:h-[450px] lg:h-[490px] bg-[#12161c] rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border border-white/10 z-10 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.85)] animate-float-delayed">
                 {/* Browser Top Navigation Bar (Domain removed, abstract search pill skeleton) */}
                 <div className="h-8 w-full bg-[#0d1014] rounded-xl px-3 flex items-center justify-between border border-white/5 mb-3">
                   <div className="flex items-center gap-1.5">
@@ -209,7 +210,7 @@ export function Hero() {
               </div>
 
               {/* Main Primary Phone Card (Smaller & shifted more to the left) */}
-              <div className="relative -left-8 sm:-left-16 lg:-left-20 top-12 sm:top-16 w-[215px] sm:w-[245px] h-[390px] sm:h-[440px] bg-[#1a2126] rounded-[2.2rem] p-2.5 border border-white/15 phone-card-1 z-30 shadow-[0_25px_60px_rgba(0,0,0,0.95)] animate-float">
+              <div className="relative -left-3 sm:-left-12 lg:-left-20 top-6 sm:top-12 lg:top-16 w-[175px] sm:w-[220px] lg:w-[245px] h-[320px] sm:h-[390px] lg:h-[440px] bg-[#1a2126] rounded-[1.8rem] sm:rounded-[2.2rem] p-2 sm:p-2.5 border border-white/15 phone-card-1 z-30 shadow-[0_25px_60px_rgba(0,0,0,0.95)] animate-float">
                 {/* Inner Screen */}
                 <div className="w-full h-full rounded-[1.8rem] bg-[#101418] p-2.5 sm:p-3 flex flex-col gap-2 overflow-hidden border border-white/5">
                   {/* Dynamic Island */}

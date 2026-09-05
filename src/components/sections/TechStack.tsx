@@ -234,49 +234,53 @@ export function TechStack() {
   ];
 
   return (
-    <section className="py-28 md:py-36 relative bg-black border-t border-white/5" id="tech">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+    <section className="py-16 sm:py-24 md:py-32 relative bg-black border-t border-white/5 overflow-hidden" id="tech">
+      {/* Background Atmospheric Glows (Static) */}
+      <div className="absolute -left-24 top-1/4 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(25,167,206,0.12)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
+      <div className="absolute -right-24 bottom-1/4 w-[550px] h-[550px] bg-[radial-gradient(circle,_rgba(20,108,148,0.15)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 md:mb-18">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
             Technologies We Master
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4 lg:gap-6">
           {techItems.map((tech) => (
             <div
               key={tech.number}
-              className="group relative rounded-2xl bg-[#0F1115] border border-white/10 hover:border-primary/50 transition-all duration-300 p-6 flex flex-col justify-between overflow-hidden shadow-2xl hover:shadow-[0_10px_35px_rgba(25,167,206,0.15)]"
+              className="group relative rounded-xl sm:rounded-2xl bg-[#0F1115] border border-white/10 hover:border-primary/50 transition-all duration-300 p-2.5 sm:p-5 lg:p-6 flex flex-col justify-between overflow-hidden shadow-2xl hover:shadow-[0_10px_35px_rgba(25,167,206,0.15)]"
             >
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-5">
-                <div className="inline-flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-primary/90">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-2 sm:pb-3 mb-2 sm:mb-4">
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
+                  <span className="font-mono text-[10px] sm:text-xs font-bold text-primary/90 shrink-0">
                     {tech.number}
                   </span>
-                  <span className="w-1 h-1 rounded-full bg-white/25" />
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60 group-hover:text-white/85 transition-colors">
+                  <span className="w-1 h-1 rounded-full bg-white/25 shrink-0" />
+                  <span className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-wider text-white/60 group-hover:text-white/85 transition-colors truncate">
                     {tech.category}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                <span className="hidden sm:inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-[9px] sm:text-[10px] font-medium whitespace-nowrap">
+                  <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-primary animate-pulse" />
                   {tech.status}
                 </span>
               </div>
 
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-primary/40 transition-all">
+              <div className="flex items-center gap-2 sm:gap-4 sm:mb-4">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-primary/40 transition-all [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
                   {tech.icon}
                 </div>
-                <div className="flex flex-col">
-                  <h3 className="text-lg font-semibold text-white group-hover:text-primary transition-colors">
+                <div className="flex flex-col min-w-0">
+                  <h3 className="text-xs sm:text-lg font-semibold text-white group-hover:text-primary transition-colors truncate">
                     {tech.name}
                   </h3>
-                  <span className="text-xs text-white/50 font-mono">{tech.type}</span>
+                  <span className="text-[9px] sm:text-xs text-white/50 font-mono truncate">{tech.type}</span>
                 </div>
               </div>
 
-              <p className="text-xs text-white/70 leading-relaxed border-t border-white/5 pt-3">
+              <p className="hidden sm:block text-[11px] sm:text-xs text-white/70 leading-relaxed border-t border-white/5 pt-2 sm:pt-3">
                 {tech.description}
               </p>
             </div>

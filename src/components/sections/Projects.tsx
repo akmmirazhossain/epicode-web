@@ -153,13 +153,15 @@ export function Projects() {
   ];
 
   return (
-    <section className="py-28 md:py-36 relative overflow-hidden" id="projects">
-      {/* Background radial glow */}
+    <section className="py-16 sm:py-24 md:py-32 relative bg-black text-white" id="projects">
+      {/* Background atmospheric glows seamlessly continuing from Our Uniqueness (Static) */}
+      <div className="absolute -left-20 -top-20 w-[650px] h-[650px] bg-[radial-gradient(circle,_rgba(25,167,206,0.22)_0%,_transparent_70%)] blur-[130px] pointer-events-none z-0" />
+      <div className="absolute -left-10 top-16 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(20,108,148,0.18)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
       <div className="absolute right-1/4 top-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[radial-gradient(circle,_rgba(25,167,206,0.12)_0%,_transparent_70%)] blur-[130px] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="text-center mb-16 md:mb-20">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center mb-10 sm:mb-14 md:mb-18">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-dark">
               Our Projects
             </span>
@@ -167,11 +169,11 @@ export function Projects() {
         </div>
 
         {/* 3-column Grid on Desktop, Collapsing to Single Column on Mobile */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {projects.map((project) => (
             <div
               key={project.domain}
-              className="glass-panel rounded-3xl p-7 md:p-8 flex flex-col justify-between group relative overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-500 min-h-[460px]"
+              className="glass-panel rounded-3xl p-5 sm:p-7 md:p-8 flex flex-col justify-between group relative overflow-hidden border border-white/10 hover:border-primary/50 transition-all duration-500 min-h-[390px] sm:min-h-[440px]"
             >
               {/* Subtle hover gradient backdrop */}
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0 pointer-events-none" />

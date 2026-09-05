@@ -5,8 +5,10 @@ import { Mail, Phone, Share2 } from "lucide-react";
 import { CloudflareImage } from "@/src/components/ui/cloudflare-image";
 
 export function Footer() {
+  const [copied, setCopied] = React.useState(false);
+
   const handleShare = async () => {
-    if (navigator.share) {
+    if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
           title: "Epicode IT - Code the Unimagined",
@@ -16,15 +18,16 @@ export function Footer() {
       } catch (err) {
         console.log("Share canceled", err);
       }
-    } else {
+    } else if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
     }
   };
 
   return (
-    <footer className="w-full py-16 bg-[#050505] border-t border-white/5">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 px-6 sm:px-8 max-w-7xl mx-auto">
+    <footer className="w-full py-12 sm:py-16 bg-[#050505] border-t border-white/5">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Col 1 & 2: Brand & About */}
         <div className="md:col-span-2 flex flex-col gap-6">
           <a href="#" className="inline-block opacity-90 hover:opacity-100 transition-opacity">
@@ -51,7 +54,7 @@ export function Footer() {
             Services
           </a>
           <a href="#uniqueness" className="text-on-surface-variant hover:text-primary transition-colors text-sm w-fit">
-            Our Uniqueness
+            How We Work
           </a>
           <a href="#tech" className="text-on-surface-variant hover:text-primary transition-colors text-sm w-fit">
             Tech Stack
@@ -90,10 +93,15 @@ export function Footer() {
               type="button"
               onClick={handleShare}
               aria-label="Share page"
-              className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 hover:text-primary text-white/80 transition-all border border-white/10 cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary/20 hover:text-primary text-white/80 transition-all border border-white/10 cursor-pointer relative"
             >
               <Share2 className="w-4 h-4" />
             </button>
+            {copied && (
+              <span className="text-xs font-mono text-primary bg-primary/10 border border-primary/30 px-2 py-0.5 rounded-full animate-in fade-in duration-200">
+                Copied!
+              </span>
+            )}
             <a
               href="https://www.facebook.com/EpiCodeIT"
               target="_blank"

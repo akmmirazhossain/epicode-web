@@ -33,25 +33,25 @@ export function CTA() {
   ];
 
   return (
-    <section className="py-24 sm:py-32 relative overflow-hidden bg-black" id="contact">
-      {/* Background Glows */}
+    <section className="py-16 sm:py-24 md:py-32 relative overflow-hidden bg-black" id="contact">
+      {/* Background Glows (Static) */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[radial-gradient(ellipse_at_center,_rgba(25,167,206,0.16)_0%,_rgba(20,108,148,0.08)_40%,_transparent_70%)] blur-[140px] pointer-events-none z-0" />
       <div className="absolute right-10 top-12 w-[400px] h-[400px] bg-[radial-gradient(circle,_rgba(94,212,253,0.12)_0%,_transparent_65%)] blur-[100px] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="relative max-w-4xl mx-auto rounded-[2.5rem] p-8 sm:p-12 md:p-16 bg-gradient-to-b from-[#141b22]/80 via-[#0e141a]/90 to-[#0a0f13]/95 backdrop-blur-2xl border border-cyan-500/30 shadow-[0_20px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(25,167,206,0.15)] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="relative max-w-4xl mx-auto rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-10 md:p-14 bg-gradient-to-b from-[#141b22]/80 via-[#0e141a]/90 to-[#0a0f13]/95 backdrop-blur-2xl border border-cyan-500/30 shadow-[0_20px_70px_rgba(0,0,0,0.9),0_0_50px_rgba(25,167,206,0.15)] overflow-hidden">
           {/* Inner Highlight Glow */}
           <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[450px] h-[220px] bg-primary/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute inset-0 bg-gradient-to-tr from-white/[0.02] via-transparent to-cyan-400/[0.03] pointer-events-none" />
 
           <div className="relative z-10 text-center flex flex-col items-center">
             {/* Headline */}
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-5 max-w-2xl">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.15] mb-3 sm:mb-4 max-w-2xl">
               Want to have a website or app of your own?
             </h2>
 
             {/* Subheadline */}
-            <p className="text-on-surface-variant text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-10 text-white/70">
+            <p className="text-on-surface-variant text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl mb-8 sm:mb-10 text-white/70">
               Share your reference URL and email. Our engineering leads will review the architecture and send a technical scope and quote within 24 hours.
             </p>
 

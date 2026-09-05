@@ -13,6 +13,7 @@
   --color-primary: #19A7CE;
   --color-primary-dark: #146C94;
   --color-primary-glow: #5ed4fd;
+  --color-primary-foreground: #020d18;
   --color-secondary: #88cffb;
   --color-tertiary: #ffb871;
   
@@ -62,11 +63,15 @@
   color-scheme: dark;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   background-color: #000000;
   color: #dee3e6;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .glass-panel {
@@ -76,6 +81,19 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
   transition: all 0.4s ease;
+}
+
+/* Phone mockup fade mask for mobile view in How We Work */
+.phone-mockup-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 45%, rgba(0, 0, 0, 0.7) 75%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000000 0%, #000000 45%, rgba(0, 0, 0, 0.7) 75%, transparent 98%);
+}
+
+@media (min-width: 1024px) {
+  .phone-mockup-fade {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
 }
 
 .glass-panel:hover {
@@ -109,13 +127,28 @@ body {
 }
 
 .glowbit-phone {
-  transform: rotate(-12deg) rotateY(14deg) rotateX(8deg);
-  box-shadow: -30px 45px 80px -10px rgba(0, 0, 0, 0.95), 0 0 50px rgba(25, 167, 206, 0.15);
+  transform: rotate(-6deg) rotateY(10deg) rotateX(6deg);
+  box-shadow: -20px 35px 70px -10px rgba(0, 0, 0, 0.9), 0 0 45px rgba(25, 167, 206, 0.15);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@media (min-width: 1280px) {
+  .glowbit-phone {
+    transform: rotate(-8deg) rotateY(12deg) rotateX(6deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .glowbit-phone {
+    transform: rotate(-2deg) rotateY(4deg) rotateX(3deg);
+  }
+  .glowbit-phone:hover {
+    transform: rotate(-2deg) rotateY(4deg) rotateX(3deg);
+  }
+}
+
 .glowbit-phone:hover {
-  transform: rotate(-8deg) rotateY(8deg) rotateX(4deg) translateY(-8px);
+  transform: rotate(-4deg) rotateY(6deg) rotateX(3deg) translateY(-6px);
 }
 
 .client-logo-card {

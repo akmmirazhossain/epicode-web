@@ -70,25 +70,47 @@ export function SocialProof() {
   ];
 
   return (
-    <section className="py-28 md:py-36 relative overflow-hidden bg-black border-t border-white/5" id="clients">
-      {/* Atmospheric Glows */}
+    <section className="py-16 sm:py-24 md:py-32 relative overflow-hidden bg-black border-t border-white/5" id="clients">
+      {/* Atmospheric Glows (Static) */}
       <div className="absolute left-1/2 -top-24 -translate-x-1/2 w-[700px] h-[350px] bg-[radial-gradient(circle,_rgba(25,167,206,0.18)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
       <div className="absolute right-[-100px] bottom-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(20,108,148,0.2)_0%,_transparent_70%)] blur-[130px] pointer-events-none z-0" />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary mb-5 shadow-[0_0_15px_rgba(25,167,206,0.2)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary mb-4 shadow-[0_0_15px_rgba(25,167,206,0.2)]">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_6px_#19A7CE]" />
             <span className="font-mono text-xs font-semibold tracking-widest uppercase">
               GLOBAL PARTNERSHIPS
             </span>
           </div>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+            Trusted by High-Growth Ventures
+          </h2>
+        </div>
 
+        {/* Client Logos Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-4 mb-12 sm:mb-16">
+          {clients.map((client, idx) => (
+            <div
+              key={idx}
+              className="flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-primary/30 hover:bg-white/[0.05] transition-all group"
+            >
+              <div className="mb-2 text-white/50 group-hover:text-primary transition-colors [&>svg]:w-6 [&>svg]:h-6 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
+                {client.icon}
+              </div>
+              <span className="font-mono text-[11px] sm:text-xs font-bold text-white tracking-wider text-center">
+                {client.name}
+              </span>
+              <span className="text-[9px] sm:text-[10px] text-white/40 font-mono mt-0.5 text-center">
+                {client.tagline}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Social Proof Metric & Spotlight Testimonial Strip */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-white/10 relative overflow-hidden bg-gradient-to-br from-[#12161b]/90 via-[#0e1216]/80 to-[#0a0d10]/95 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
           <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
