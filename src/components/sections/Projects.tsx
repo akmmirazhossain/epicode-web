@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ExternalLink, Wifi, ShoppingBag, Grid3X3 } from "lucide-react";
 
 export function Projects() {
@@ -12,48 +13,44 @@ export function Projects() {
       tags: ["Next.js", "Strapi", "Mysql"],
       icon: <Wifi className="w-4 h-4 text-primary" />,
       mockup: (
-        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
-          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0">
-            <div className="w-2 h-2 rounded-full bg-red-500/70" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500/70" />
-            <div className="w-2 h-2 rounded-full bg-green-500/70" />
-            <span className="text-[10px] font-mono text-white/40 ml-2 tracking-wide truncate">
-              mazeda.net
+        <a
+          href="https://mazeda.net"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 w-full h-48 sm:h-52 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-2 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl relative cursor-pointer group/mockup block"
+          title="Visit mazeda.net"
+        >
+          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0 z-10">
+            <div className="w-2 h-2 rounded-full bg-red-500/80" />
+            <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
+            <div className="w-2 h-2 rounded-full bg-green-500/80" />
+            <span className="text-[10px] font-mono text-white/50 ml-2 tracking-wide truncate flex items-center gap-1">
+              <span className="text-emerald-400 font-semibold">https://</span>mazeda.net
             </span>
+            <div className="ml-auto flex items-center gap-1 text-[10px] font-mono text-primary/70 group-hover/mockup:text-primary transition-colors">
+              <span className="hidden sm:inline">Visit</span>
+              <ExternalLink className="w-2.5 h-2.5 group-hover/mockup:translate-x-0.5 group-hover/mockup:-translate-y-0.5 transition-transform" />
+            </div>
           </div>
-          <div className="flex-1 p-3.5 flex flex-col justify-between bg-gradient-to-b from-[#11141B] to-[#0A0C10]">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-[10px] font-mono text-white/80 font-semibold">Optical Gigabit Fiber</span>
-              </div>
-              <span className="text-[9px] font-mono text-primary font-bold px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
-                1 Gbps Link
+          <div className="relative flex-1 w-full overflow-hidden bg-[#0A0D14]">
+            <Image
+              src="/images/mazeda_preview.jpg"
+              alt="Mazeda Networks - Low Latency Gaming Screenshot"
+              fill
+              className="object-cover object-top transition-transform duration-700 group-hover/mockup:scale-105"
+              sizes="(max-width: 768px) 100vw, 33vw"
+              priority
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-primary/0 group-hover/mockup:bg-primary/10 transition-colors pointer-events-none flex items-center justify-center">
+              <span className="opacity-0 group-hover/mockup:opacity-100 transition-opacity duration-300 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-sm border border-primary/40 text-xs font-mono text-white flex items-center gap-1.5 shadow-xl">
+                <span>Visit mazeda.net</span>
+                <ExternalLink className="w-3 h-3 text-primary" />
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2 my-1">
-              <div className="rounded-md bg-white/5 border border-white/10 p-2 flex flex-col">
-                <span className="text-[8px] font-mono text-white/50">Speed</span>
-                <span className="text-xs font-bold text-white mt-0.5">100 Mbps</span>
-                <span className="text-[8px] text-emerald-400 font-mono">Low Ping</span>
-              </div>
-              <div className="rounded-md bg-white/5 border border-primary/20 p-2 flex flex-col">
-                <span className="text-[8px] font-mono text-white/50">Uptime</span>
-                <span className="text-xs font-bold text-primary mt-0.5">99.98%</span>
-                <span className="text-[8px] text-white/60 font-mono">Fiber Ring</span>
-              </div>
-              <div className="rounded-md bg-white/5 border border-white/10 p-2 flex flex-col">
-                <span className="text-[8px] font-mono text-white/50">Coverage</span>
-                <span className="text-xs font-bold text-white mt-0.5">3 Regions</span>
-                <span className="text-[8px] text-white/60 font-mono">24/7 Care</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between text-[9px] font-mono text-white/40 pt-1 border-t border-white/5">
-              <span>Backbone: Dhaka · Gazipur · Tangail</span>
-              <span className="text-emerald-400 font-mono">Online</span>
-            </div>
           </div>
-        </div>
+        </a>
       ),
     },
     {
@@ -65,47 +62,44 @@ export function Projects() {
       tags: ["Next.js", "Cloudflare", "Resend"],
       icon: <ShoppingBag className="w-4 h-4 text-primary" />,
       mockup: (
-        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
-          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0">
-            <div className="w-2 h-2 rounded-full bg-red-500/70" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500/70" />
-            <div className="w-2 h-2 rounded-full bg-green-500/70" />
-            <span className="text-[10px] font-mono text-white/40 ml-2 tracking-wide truncate">
-              wolfonstyle.com
+        <a
+          href="https://wolfonstyle.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 w-full h-48 sm:h-52 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-2 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl relative cursor-pointer group/mockup block"
+          title="Visit wolfonstyle.com"
+        >
+          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0 z-10">
+            <div className="w-2 h-2 rounded-full bg-red-500/80" />
+            <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
+            <div className="w-2 h-2 rounded-full bg-green-500/80" />
+            <span className="text-[10px] font-mono text-white/50 ml-2 tracking-wide truncate flex items-center gap-1">
+              <span className="text-emerald-400 font-semibold">https://</span>wolfonstyle.com
             </span>
-          </div>
-          <div className="flex-1 p-3.5 flex gap-3 bg-gradient-to-b from-[#11131A] to-[#0A0C10]">
-            <div className="w-2/5 h-full rounded-lg bg-white/5 border border-white/10 flex flex-col items-center justify-center p-2 relative overflow-hidden group-hover:scale-105 transition-transform">
-              <div className="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-1">
-                <ShoppingBag className="w-4 h-4" />
-              </div>
-              <span className="text-[9px] font-mono text-white/60 tracking-wider uppercase">New Drop</span>
-              <span className="text-[10px] font-bold text-white mt-0.5">$89.00</span>
-            </div>
-            <div className="flex-1 flex flex-col justify-between py-1">
-              <div>
-                <div className="flex items-center gap-1.5 mb-1.5">
-                  <span className="px-1.5 py-0.5 text-[8px] font-mono rounded bg-primary/20 text-primary uppercase font-bold">
-                    AW25 Drop
-                  </span>
-                  <span className="text-[9px] font-mono text-white/50">Streetwear</span>
-                </div>
-                <div className="h-2 w-4/5 bg-white/20 rounded mb-1" />
-                <div className="h-1.5 w-3/5 bg-white/10 rounded" />
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-white/5">
-                <div className="flex gap-1">
-                  {["S", "M", "L", "XL"].map((sz) => (
-                    <span key={sz} className="text-[8px] font-mono px-1 py-0.5 rounded bg-white/5 text-white/60">
-                      {sz}
-                    </span>
-                  ))}
-                </div>
-                <span className="text-[9px] font-mono text-emerald-400 font-semibold">In Stock</span>
-              </div>
+            <div className="ml-auto flex items-center gap-1 text-[10px] font-mono text-primary/70 group-hover/mockup:text-primary transition-colors">
+              <span className="hidden sm:inline">Visit</span>
+              <ExternalLink className="w-2.5 h-2.5 group-hover/mockup:translate-x-0.5 group-hover/mockup:-translate-y-0.5 transition-transform" />
             </div>
           </div>
-        </div>
+          <div className="relative flex-1 w-full overflow-hidden bg-[#0A0D14]">
+            <Image
+              src="/images/wolfon_preview.jpg"
+              alt="Wolfon Style - Premium Apparel Manufacturing Screenshot"
+              fill
+              className="object-cover object-top transition-transform duration-700 group-hover/mockup:scale-105"
+              sizes="(max-width: 768px) 100vw, 33vw"
+              priority
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-primary/0 group-hover/mockup:bg-primary/10 transition-colors pointer-events-none flex items-center justify-center">
+              <span className="opacity-0 group-hover/mockup:opacity-100 transition-opacity duration-300 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-sm border border-primary/40 text-xs font-mono text-white flex items-center gap-1.5 shadow-xl">
+                <span>Visit wolfonstyle.com</span>
+                <ExternalLink className="w-3 h-3 text-primary" />
+              </span>
+            </div>
+          </div>
+        </a>
       ),
     },
     {
@@ -117,37 +111,44 @@ export function Projects() {
       tags: ["Next.js", "Cloudflare", "Strapi"],
       icon: <Grid3X3 className="w-4 h-4 text-primary" />,
       mockup: (
-        <div className="mt-6 w-full h-44 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-3 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl">
-          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0">
-            <div className="w-2 h-2 rounded-full bg-red-500/70" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500/70" />
-            <div className="w-2 h-2 rounded-full bg-green-500/70" />
-            <span className="text-[10px] font-mono text-white/40 ml-2 tracking-wide truncate">
-              ceramicgallery.com.bd
+        <a
+          href="https://ceramicgallery.com.bd"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 w-full h-48 sm:h-52 bg-[#0D0F14] rounded-t-xl border-x border-t border-white/10 flex flex-col overflow-hidden translate-y-2 group-hover:translate-y-0 transition-transform duration-500 shadow-2xl relative cursor-pointer group/mockup block"
+          title="Visit ceramicgallery.com.bd"
+        >
+          <div className="h-7 bg-[#14171F] border-b border-white/5 flex items-center px-3.5 gap-1.5 shrink-0 z-10">
+            <div className="w-2 h-2 rounded-full bg-red-500/80" />
+            <div className="w-2 h-2 rounded-full bg-yellow-500/80" />
+            <div className="w-2 h-2 rounded-full bg-green-500/80" />
+            <span className="text-[10px] font-mono text-white/50 ml-2 tracking-wide truncate flex items-center gap-1">
+              <span className="text-emerald-400 font-semibold">https://</span>ceramicgallery.com.bd
             </span>
-          </div>
-          <div className="flex-1 p-3.5 flex flex-col justify-between bg-gradient-to-b from-[#11141B] to-[#0A0C10]">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono text-white/70">Luxury Tile & Bathware</span>
-              <span className="text-[9px] font-mono text-primary font-semibold">2,400+ Products</span>
-            </div>
-            <div className="grid grid-cols-3 gap-2 my-1">
-              <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-[#1F2430] to-[#12151D] border border-white/10 p-1.5 flex flex-col justify-end">
-                <span className="text-[8px] font-mono text-white/80 font-medium">Calacatta</span>
-              </div>
-              <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-[#252A38] to-[#131722] border border-primary/30 p-1.5 flex flex-col justify-end">
-                <span className="text-[8px] font-mono text-primary font-medium">Onyx Noir</span>
-              </div>
-              <div className="aspect-[4/3] rounded-md bg-gradient-to-br from-[#1C202B] to-[#10131B] border border-white/10 p-1.5 flex flex-col justify-end">
-                <span className="text-[8px] font-mono text-white/80 font-medium">Travertine</span>
-              </div>
-            </div>
-            <div className="flex items-center justify-between text-[9px] font-mono text-white/40 pt-1 border-t border-white/5">
-              <span>Showroom: Gulshan, Dhaka</span>
-              <span className="text-white/70">Catalog v2.4</span>
+            <div className="ml-auto flex items-center gap-1 text-[10px] font-mono text-primary/70 group-hover/mockup:text-primary transition-colors">
+              <span className="hidden sm:inline">Visit</span>
+              <ExternalLink className="w-2.5 h-2.5 group-hover/mockup:translate-x-0.5 group-hover/mockup:-translate-y-0.5 transition-transform" />
             </div>
           </div>
-        </div>
+          <div className="relative flex-1 w-full overflow-hidden bg-[#0A0D14]">
+            <Image
+              src="/images/ceramic_gallery_preview.jpg"
+              alt="Ceramic Gallery - The Art of Architectural Ceramics Screenshot"
+              fill
+              className="object-cover object-top transition-transform duration-700 group-hover/mockup:scale-105"
+              sizes="(max-width: 768px) 100vw, 33vw"
+              priority
+              referrerPolicy="no-referrer"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-primary/0 group-hover/mockup:bg-primary/10 transition-colors pointer-events-none flex items-center justify-center">
+              <span className="opacity-0 group-hover/mockup:opacity-100 transition-opacity duration-300 px-3 py-1.5 rounded-full bg-black/85 backdrop-blur-sm border border-primary/40 text-xs font-mono text-white flex items-center gap-1.5 shadow-xl">
+                <span>Visit ceramicgallery.com.bd</span>
+                <ExternalLink className="w-3 h-3 text-primary" />
+              </span>
+            </div>
+          </div>
+        </a>
       ),
     },
   ];

@@ -1,28 +1,58 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
+import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 
 export function CTA() {
   const [referenceUrl, setReferenceUrl] = useState("");
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [feedbackMessage, setFeedbackMessage] = useState<string>("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || status === "submitting") return;
 
     setStatus("submitting");
-    setTimeout(() => {
-      setStatus("success");
-      setTimeout(() => {
-        setStatus("idle");
+    setFeedbackMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, referenceUrl }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        setStatus("success");
+        setFeedbackMessage(
+          data.message || "Inquiry sent to hi@epicodeit.com! We will review and follow up within 24 hours."
+        );
         setReferenceUrl("");
         setEmail("");
-      }, 5000);
-    }, 1000);
+        setTimeout(() => {
+          setStatus("idle");
+          setFeedbackMessage("");
+        }, 8000);
+      } else {
+        setStatus("error");
+        setFeedbackMessage(
+          data.error || "Could not dispatch email. You can also write to us directly at hi@epicodeit.com."
+        );
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setStatus("error");
+      setFeedbackMessage(
+        "Network error sending request. Please reach out directly to hi@epicodeit.com."
+      );
+    }
   };
 
   const inspirationChips = [
@@ -94,12 +124,12 @@ export function CTA() {
                     {status === "submitting" ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Analyzing...</span>
+                        <span>Sending to hi@epicodeit.com...</span>
                       </>
                     ) : status === "success" ? (
                       <>
                         <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                        <span>Sent! Check Inbox Soon</span>
+                        <span>Delivered!</span>
                       </>
                     ) : (
                       <>
@@ -110,6 +140,39 @@ export function CTA() {
                   </Button>
                 </div>
               </div>
+
+              {/* Inspiration Chips */}
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+                <span className="text-white/40 font-mono text-[11px]">Quick samples:</span>
+                {inspirationChips.map((chip) => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    onClick={() => setReferenceUrl(chip.val)}
+                    className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-primary/40 text-white/70 hover:text-white text-[11px] font-mono transition-colors cursor-pointer"
+                  >
+                    {chip.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Status Feedback Banner */}
+              {feedbackMessage && (
+                <div
+                  className={`w-full p-3 rounded-xl text-xs sm:text-sm font-mono flex items-center justify-center gap-2 border transition-all animate-in fade-in duration-300 ${
+                    status === "success"
+                      ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                      : "bg-red-500/10 border-red-500/30 text-red-300"
+                  }`}
+                >
+                  {status === "success" ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  )}
+                  <span>{feedbackMessage}</span>
+                </div>
+              )}
             </form>
 
             {/* Trust Micro-Copy */}

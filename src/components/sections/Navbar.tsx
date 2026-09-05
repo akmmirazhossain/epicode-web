@@ -86,11 +86,11 @@ export function Navbar() {
             <div className="absolute top-full right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50">
               <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] p-2 flex flex-col gap-1 relative before:absolute before:-top-2 before:right-6 before:w-4 before:h-4 before:bg-[#0A0D10]/95 before:border-l before:border-t before:border-white/10 before:rotate-45">
                 <a 
-                  href="mailto:contact@epicodeit.com"
+                  href="mailto:hi@epicodeit.com"
                   className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors relative z-10"
                 >
                   <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
-                  <span className="text-sm font-medium text-white/90">contact@epicodeit.com</span>
+                  <span className="text-sm font-medium text-white/90">hi@epicodeit.com</span>
                 </a>
                 
                 <div className="h-px w-full bg-white/5 my-0.5 relative z-10" />
@@ -148,11 +148,11 @@ export function Navbar() {
               {mobileContactOpen && (
                 <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl p-2 flex flex-col gap-1 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
                   <a 
-                    href="mailto:contact@epicodeit.com"
+                    href="mailto:hi@epicodeit.com"
                     className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors"
                   >
                     <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
-                    <span className="text-sm font-medium text-white/90">contact@epicodeit.com</span>
+                    <span className="text-sm font-medium text-white/90">hi@epicodeit.com</span>
                   </a>
                   
                   <div className="h-px w-full bg-white/5 my-0.5" />

@@ -51,7 +51,7 @@ export function Hero() {
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                <span className="text-[#020d18] font-bold">Start a Project</span>
+                <span className="text-[#020d18] font-bold">Get a Quote</span>
                 <ArrowRight className="w-5 h-5 text-[#020d18] group-hover:translate-x-1 transition-transform stroke-[2.5]" />
               </Button>
 
@@ -63,7 +63,7 @@ export function Hero() {
                 <span className="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-md group-hover:translate-x-0.5 transition-transform">
                   <ChevronRight className="w-5 h-5 stroke-[2.5]" />
                 </span>
-                <span>Learn more</span>
+                <span>View Our Work</span>
               </a>
             </div>
           </div>

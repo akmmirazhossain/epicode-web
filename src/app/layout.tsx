@@ -6,6 +6,16 @@ import { Footer } from "@/src/components/sections/Footer";
 export const metadata: Metadata = {
   title: 'Epicode IT - Code the Unimagined',
   description: 'Code the Unimagined. High-performance websites, mobile apps, and backend systems built to outpace your competitors.',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
 }
 
 export default function RootLayout({
