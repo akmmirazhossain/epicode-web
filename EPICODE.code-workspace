@@ -1,0 +1,41 @@
+{
+  "folders": [
+    {
+      "name": "epicode-web",
+      "path": "D:\\projects\\epicode-web"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "workbench.colorCustomizations": {
+      "statusBar.background": "#000000",
+      "titleBar.activeBackground": "#01415c",
+      "titleBar.activeForeground": "#e7e7e7",
+      "titleBar.inactiveBackground": "#01415c99",
+      "titleBar.inactiveForeground": "#e7e7e799",
+      "sideBar.background": "#001d2a"
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run DEV",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder:epicode-web}"
+        },
+        "runOptions": {
+          "runOn": "folderOpen"
+        },
+        "presentation": {
+          "reveal": "always",
+          "panel": "new",
+          "focus": true
+        }
+      }
+    ]
+  }
+}

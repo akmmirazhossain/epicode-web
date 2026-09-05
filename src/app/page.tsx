@@ -15,9 +15,9 @@ export default function Home() {
       <WhoWeBuildFor />
       <Services />
       <TechStack />
-      <OurUniqueness />
       <Projects />
       <FeaturedProduct />
+      <OurUniqueness />
       <SocialProof />
       <CTA />
     </>
