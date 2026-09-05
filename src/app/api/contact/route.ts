@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Resend } from 'resend';
 
 export async function POST(req: NextRequest) {
   try {
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
     const cleanRef = typeof referenceUrl === "string" ? referenceUrl.trim() : "";
     const cleanDetails = typeof details === "string" ? details.trim() : "";
     const recipientEmail = "hi@epicodeit.com";
-    const apiKey = process.env.BREVO_API_KEY;
+    const apiKey = process.env.RESEND_API_KEY;
 
     // Sanitize values for HTML output
     const escapeHtml = (str: string) =>
@@ -143,7 +144,7 @@ export async function POST(req: NextRequest) {
                   <td style="font-size: 12px; color: #8B949E; line-height: 1.6;">
                     <strong>Destination:</strong> ${recipientEmail}<br>
                     <strong>Timestamp:</strong> ${formattedDate}<br>
-                    <strong>Status:</strong> Active via Cloudflare &amp; Brevo
+                    <strong>Status:</strong> Active via Resend
                   </td>
                 </tr>
               </table>
@@ -158,69 +159,48 @@ export async function POST(req: NextRequest) {
 
     const textContent = `New Project Quote Request from epicodeit.com\n\nClient Email: ${cleanEmail}\nReference: ${cleanRef || "None provided"}\nDetails: ${cleanDetails || "None provided"}\nTimestamp: ${formattedDate}\n\nReply directly to: ${cleanEmail}`;
 
-    // If BREVO_API_KEY is configured, dispatch through Brevo Transactional Email API
+    // If RESEND_API_KEY is configured, dispatch through Resend API
     if (apiKey) {
-      const brevoResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: {
-          accept: "application/json",
-          "api-key": apiKey,
-          "content-type": "application/json",
-        },
-        body: JSON.stringify({
-          sender: {
-            name: "Epicode Website",
-            email: recipientEmail,
-          },
-          to: [
-            {
-              email: recipientEmail,
-              name: "Epicode Team",
-            },
-          ],
-          replyTo: {
-            email: cleanEmail,
-            name: cleanEmail,
-          },
-          subject: `[New Lead] Quote Request from ${cleanEmail}`,
-          htmlContent,
-          textContent,
-        }),
+      const resend = new Resend(apiKey);
+      const { data, error } = await resend.emails.send({
+        from: 'Epicode Website <hi@epicodeit.com>', // Requires verified domain on Resend
+        to: recipientEmail,
+        subject: `[New Lead] Quote Request from ${cleanEmail}`,
+        html: htmlContent,
+        text: textContent,
+        replyTo: cleanEmail
       });
 
-      if (!brevoResponse.ok) {
-        const errorData = await brevoResponse.json().catch(() => ({}));
-        console.error("[Contact API] Brevo error:", errorData);
+      if (error) {
+        console.error("[Contact API] Resend error:", error);
+        
         return NextResponse.json(
           {
             success: false,
-            error:
-              (errorData as { message?: string })?.message ||
-              "Brevo email dispatch failed. Please verify your Brevo API key.",
+            error: error.message || "Resend email dispatch failed. Please verify your Resend API key.",
           },
-          { status: brevoResponse.status || 500 }
+          { status: 500 }
         );
       }
 
-      const brevoResult = await brevoResponse.json().catch(() => ({}));
-      console.log("[Contact API] Successfully dispatched email via Brevo:", brevoResult);
+      console.log("[Contact API] Successfully dispatched email via Resend:", data);
 
       return NextResponse.json({
         success: true,
-        message: "Your inquiry has been sent to hi@epicodeit.com! We will review and reply within 24 hours.",
+        message: "Your inquiry has been sent to hi@epicodeit.com! We will review and reply within 3 days.",
       });
     }
 
-    // If BREVO_API_KEY is not yet configured, log the submission gracefully
+    // If RESEND_API_KEY is not yet configured, log the submission gracefully
     console.warn(
-      `[Contact API] BREVO_API_KEY environment variable is not set. Simulated delivery for:\nTo: ${recipientEmail}\nFrom: ${cleanEmail}\nRef: ${cleanRef}`
+      `[Contact API] RESEND_API_KEY environment variable is not set. Simulated delivery for:\nTo: ${recipientEmail}\nFrom: ${cleanEmail}\nRef: ${cleanRef}`
     );
 
     return NextResponse.json({
       success: true,
       simulated: true,
       message:
-        "Your inquiry has been received for hi@epicodeit.com! (Set BREVO_API_KEY in environment to enable live dispatch)",
+        "Your inquiry has been received for hi@epicodeit.com! (Set RESEND_API_KEY in environment to enable live dispatch)",
     });
   } catch (error) {
     console.error("[Contact API] Unhandled exception:", error);
@@ -233,3 +213,4 @@ export async function POST(req: NextRequest) {
     );
   }
 }
+

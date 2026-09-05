@@ -96,13 +96,11 @@ export function Navbar() {
                 <div className="h-px w-full bg-white/5 my-0.5 relative z-10" />
                 
                 <a 
-                  href="https://wa.me/8801700000000" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-[#25D366]/10 transition-colors relative z-10 group/wa"
+                  href="tel:01673692997" 
+                  className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors relative z-10 group/call"
                 >
-                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/wa:text-[#25D366]/70 transition-colors">WhatsApp</span>
-                  <span className="text-sm font-medium text-[#25D366]">+880 1700 000 000</span>
+                  <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/call:text-primary/70 transition-colors">Call Us</span>
+                  <span className="text-sm font-medium text-primary">0167 369 2997</span>
                 </a>
               </div>
             </div>
@@ -158,13 +156,11 @@ export function Navbar() {
                   <div className="h-px w-full bg-white/5 my-0.5" />
                   
                   <a 
-                    href="https://wa.me/8801700000000" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-[#25D366]/10 transition-colors group/wa"
+                    href="tel:01673692997" 
+                    className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group/call"
                   >
-                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/wa:text-[#25D366]/70 transition-colors">WhatsApp</span>
-                    <span className="text-sm font-medium text-[#25D366]">+880 1700 000 000</span>
+                    <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/call:text-primary/70 transition-colors">Call Us</span>
+                    <span className="text-sm font-medium text-primary">0167 369 2997</span>
                   </a>
                 </div>
               )}

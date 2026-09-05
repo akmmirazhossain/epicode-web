@@ -70,7 +70,7 @@ export function SocialProof() {
   ];
 
   return (
-    <section className="py-16 sm:py-24 md:py-32 relative overflow-hidden bg-black border-t border-white/5" id="clients">
+    <section className="hidden py-16 sm:py-24 md:py-32 relative overflow-hidden bg-black border-t border-white/5" id="clients">
       {/* Atmospheric Glows (Static) */}
       <div className="absolute left-1/2 -top-24 -translate-x-1/2 w-[700px] h-[350px] bg-[radial-gradient(circle,_rgba(25,167,206,0.18)_0%,_transparent_70%)] blur-[120px] pointer-events-none z-0" />
       <div className="absolute right-[-100px] bottom-0 w-[500px] h-[500px] bg-[radial-gradient(circle,_rgba(20,108,148,0.2)_0%,_transparent_70%)] blur-[130px] pointer-events-none z-0" />

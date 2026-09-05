@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { Link2, Mail, ArrowRight, Lock, Clock, ShieldCheck, CheckCircle2, Loader2, AlertCircle, MessageSquare } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 
 export function CTA() {
   const [referenceUrl, setReferenceUrl] = useState("");
   const [email, setEmail] = useState("");
+  const [details, setDetails] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedbackMessage, setFeedbackMessage] = useState<string>("");
 
@@ -24,7 +25,7 @@ export function CTA() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, referenceUrl }),
+        body: JSON.stringify({ email, referenceUrl, details }),
       });
 
       const data = await res.json();
@@ -32,10 +33,11 @@ export function CTA() {
       if (res.ok && data.success) {
         setStatus("success");
         setFeedbackMessage(
-          data.message || "Inquiry sent to hi@epicodeit.com! We will review and follow up within 24 hours."
+          data.message || "Inquiry sent to hi@epicodeit.com! We will review and follow up within 3 days."
         );
         setReferenceUrl("");
         setEmail("");
+        setDetails("");
         setTimeout(() => {
           setStatus("idle");
           setFeedbackMessage("");
@@ -56,10 +58,9 @@ export function CTA() {
   };
 
   const inspirationChips = [
-    { label: "Fintech Dashboard", val: "https://stripe.com" },
-    { label: "SaaS Landing", val: "https://linear.app" },
-    { label: "Mobile iOS App", val: "iOS Health & Activity Tracker" },
-    { label: "AI Platform", val: "AI Generative Workflow Platform" },
+    "Food Delivery Platform",
+    "E-commerce Storefront",
+    "Mobile Banking",
   ];
 
   return (
@@ -82,63 +83,74 @@ export function CTA() {
 
             {/* Subheadline */}
             <p className="text-on-surface-variant text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl mb-8 sm:mb-10 text-white/70">
-              Share your reference URL and email. Our engineering leads will review the architecture and send a technical scope and quote within 24 hours.
+              Share your reference URL and email. Our engineering leads will review the architecture and send a technical scope and quote within 3 days.
             </p>
 
             {/* Interactive Form */}
             <form onSubmit={handleSubmit} className="w-full max-w-2xl flex flex-col gap-4">
               <div className="p-2 sm:p-2.5 rounded-2xl bg-black/60 border border-white/10 backdrop-blur-xl shadow-inner flex flex-col gap-2.5 focus-within:border-primary/50 transition-all duration-300">
                 {/* Reference URL Input */}
-                <div className="flex items-center gap-3 px-4 py-1 rounded-xl bg-white/[0.03] border border-white/5 focus-within:border-cyan-500/40 focus-within:bg-white/[0.05] transition-all">
+                <div className="flex items-center gap-3 px-4 py-1 rounded-xl bg-[#0A0A0A] border border-[#333333] focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(34,211,238,0.15)] transition-all">
                   <Link2 className="w-5 h-5 text-primary shrink-0" />
                   <Input
                     type="text"
                     value={referenceUrl}
                     onChange={(e) => setReferenceUrl(e.target.value)}
-                    placeholder="A website/app just like... (e.g. stripe.com, linear.app, or your competitor)"
+                    placeholder="A website/app just like... (e.g. chaldal.com, daraz.com.bd, or your competitor)"
                     className="border-0 bg-transparent px-0 py-2 focus:ring-0 focus:border-0 shadow-none text-sm sm:text-base placeholder:text-white/40"
                   />
                 </div>
 
-                {/* Email Input & Submit Button Row */}
-                <div className="flex flex-col sm:flex-row gap-2.5 items-stretch">
-                  <div className="flex-1 flex items-center gap-3 px-4 py-1 rounded-xl bg-white/[0.03] border border-white/5 focus-within:border-cyan-500/40 focus-within:bg-white/[0.05] transition-all">
-                    <Mail className="w-5 h-5 text-primary shrink-0" />
-                    <Input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="Enter your work email"
-                      className="border-0 bg-transparent px-0 py-2 focus:ring-0 focus:border-0 shadow-none text-sm sm:text-base placeholder:text-white/40"
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    variant="default"
-                    size="lg"
-                    disabled={status === "submitting"}
-                    className="shrink-0 gap-2.5 rounded-xl font-semibold shadow-[0_8px_25px_rgba(25,167,206,0.35)] hover:shadow-[0_12px_32px_rgba(25,167,206,0.55)] cursor-pointer"
-                  >
-                    {status === "submitting" ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending to hi@epicodeit.com...</span>
-                      </>
-                    ) : status === "success" ? (
-                      <>
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                        <span>Delivered!</span>
-                      </>
-                    ) : (
-                      <>
-                        <span>Request a Quote</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </>
-                    )}
-                  </Button>
+                {/* Email Input */}
+                <div className="flex items-center gap-3 px-4 py-1 rounded-xl bg-[#0A0A0A] border border-[#333333] focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(34,211,238,0.15)] transition-all">
+                  <Mail className="w-5 h-5 text-primary shrink-0" />
+                  <Input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your work email"
+                    className="border-0 bg-transparent px-0 py-2 focus:ring-0 focus:border-0 shadow-none text-sm sm:text-base placeholder:text-white/40"
+                  />
                 </div>
+
+                {/* Project Details Textarea */}
+                <div className="flex items-start gap-3 px-4 py-2 rounded-xl bg-[#0A0A0A] border border-[#333333] focus-within:border-cyan-500 focus-within:shadow-[0_0_15px_rgba(34,211,238,0.15)] transition-all">
+                  <MessageSquare className="w-5 h-5 text-primary shrink-0 mt-2.5" />
+                  <textarea
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    placeholder="Project details (optional) — budget range, timeline, key features, or anything else that'll help us scope this accurately"
+                    className="w-full bg-transparent border-0 focus:ring-0 focus:outline-none shadow-none text-sm sm:text-base placeholder:text-white/40 resize-y min-h-[80px] py-2"
+                    rows={3}
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <Button
+                  type="submit"
+                  variant="default"
+                  size="lg"
+                  disabled={status === "submitting"}
+                  className="w-full gap-2.5 rounded-xl font-semibold shadow-[0_8px_25px_rgba(25,167,206,0.35)] hover:shadow-[0_12px_32px_rgba(25,167,206,0.55)] cursor-pointer mt-1"
+                >
+                  {status === "submitting" ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending to hi@epicodeit.com...</span>
+                    </>
+                  ) : status === "success" ? (
+                    <>
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <span>Delivered!</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Request a Quote</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </>
+                  )}
+                </Button>
               </div>
 
               {/* Inspiration Chips */}
@@ -146,12 +158,12 @@ export function CTA() {
                 <span className="text-white/40 font-mono text-[11px]">Quick samples:</span>
                 {inspirationChips.map((chip) => (
                   <button
-                    key={chip.label}
+                    key={chip}
                     type="button"
-                    onClick={() => setReferenceUrl(chip.val)}
+                    onClick={() => setDetails(chip)}
                     className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 hover:border-primary/40 text-white/70 hover:text-white text-[11px] font-mono transition-colors cursor-pointer"
                   >
-                    {chip.label}
+                    {chip}
                   </button>
                 ))}
               </div>
@@ -184,7 +196,7 @@ export function CTA() {
               <span className="w-1 h-1 rounded-full bg-white/20" />
               <span className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-primary" />
-                24-hour turnaround
+                48-hour turnaround
               </span>
               <span className="w-1 h-1 rounded-full bg-white/20" />
               <span className="flex items-center gap-1.5">

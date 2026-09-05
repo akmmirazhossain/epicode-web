@@ -40,10 +40,10 @@ export function WhoWeBuildFor() {
                   <Icon className="w-4 h-4 sm:w-6 sm:h-6 drop-shadow-[0_0_8px_rgba(25,167,206,0.5)]" />
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <div className="text-sm sm:text-base lg:text-lg font-bold text-white group-hover:text-primary-glow transition-colors tracking-tight truncate">
+                  <div className="text-sm sm:text-base lg:text-lg font-bold text-white group-hover:text-primary-glow transition-colors tracking-tight">
                     {item.title}
                   </div>
-                  <div className="text-[11px] sm:text-xs lg:text-sm font-mono text-white/50 group-hover:text-white/70 transition-colors leading-snug truncate">
+                  <div className="text-[11px] sm:text-xs lg:text-sm font-mono text-white/50 group-hover:text-white/70 transition-colors leading-snug">
                     {item.sub}
                   </div>
                 </div>

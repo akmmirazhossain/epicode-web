@@ -38,7 +38,7 @@ export function Footer() {
             />
           </a>
           <p className="text-on-surface-variant text-sm max-w-sm leading-relaxed">
-            Architecting robust web, mobile, and cloud solutions. We translate complex technical requirements into elegant, scalable software.
+            We build web, mobile, and backend systems — turning complex requirements into software that scales.
           </p>
           <p className="text-white/40 text-sm mt-2">
             © {new Date().getFullYear()} Epicode IT. Code the Unimagined.
@@ -87,6 +87,16 @@ export function Footer() {
           >
             <Phone className="w-4 h-4 text-primary" /> 0167 369 2997
           </a>
+          <div className="text-on-surface-variant text-sm w-fit flex items-start gap-2 mt-1">
+            <svg className="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>
+              Plot-25, Sonargaon Janapath Road,<br />
+              Sector-12, Uttara, Dhaka-1230
+            </span>
+          </div>
 
           <div className="flex items-center gap-3 mt-3">
             <button
