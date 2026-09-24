@@ -39,11 +39,10 @@ export function Navbar() {
       <nav
         id="navbar"
         aria-label="Main Navigation"
-        className={`fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ease-out ${
-          isScrolled
-            ? "bg-[#0F0F0F]/70 backdrop-blur-[16px] border-b border-white/10 shadow-lg shadow-black/40"
-            : "bg-transparent border-b border-transparent shadow-none"
-        }`}
+        className={`fixed top-0 left-0 w-full z-50 transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ease-out ${isScrolled
+          ? "bg-[#0F0F0F]/70 backdrop-blur-[16px] border-b border-white/10 shadow-lg shadow-black/40"
+          : "bg-transparent border-b border-transparent shadow-none"
+          }`}
       >
         <div className="flex justify-between items-center h-20 px-6 sm:px-8 max-w-7xl mx-auto">
           {/* Brand Logo */}
@@ -55,7 +54,7 @@ export function Navbar() {
             <CloudflareImage
               alt="Epicode IT"
               className="h-8 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDljrxUiJGZF_gBDfIyhFgxy2wBVwsnagIpWtx4Vk80-P3zllSuLoEpUiMZ_IFeZT2B3_9q3tEJ2QyVLeVO9LJRCrKoOxiF05bh0vKPxI2Po7hJHhb75bwTKhijaasRtOAyNsmyL4jFxekd6NJyB9L-7A8V2AocfwYQfy8vYQqHoRuOZnkRW2h-D_8hLZWe01QcCmnHbKy2AGhY_RYQzJXsOnc4TWLVjuJ_ZG-bJ6KR4fU-JHnLGtdNawPhjSRMiBpXmw"
+              src="/images/logo-white.png"
             />
           </a>
 
@@ -81,22 +80,22 @@ export function Navbar() {
             >
               Get in Touch
             </Button>
-            
+
             {/* Hover Dropdown Menu */}
             <div className="absolute top-full right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0 z-50">
               <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] p-2 flex flex-col gap-1 relative before:absolute before:-top-2 before:right-6 before:w-4 before:h-4 before:bg-[#0A0D10]/95 before:border-l before:border-t before:border-white/10 before:rotate-45">
-                <a 
+                <a
                   href="mailto:hi@epicodeit.com"
                   className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors relative z-10"
                 >
                   <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
                   <span className="text-sm font-medium text-white/90">hi@epicodeit.com</span>
                 </a>
-                
+
                 <div className="h-px w-full bg-white/5 my-0.5 relative z-10" />
-                
-                <a 
-                  href="tel:01673692997" 
+
+                <a
+                  href="tel:01673692997"
                   className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors relative z-10 group/call"
                 >
                   <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/call:text-primary/70 transition-colors">Call Us</span>
@@ -142,21 +141,21 @@ export function Navbar() {
                 <span>Get in Touch</span>
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${mobileContactOpen ? 'rotate-180' : ''}`} />
               </Button>
-              
+
               {mobileContactOpen && (
                 <div className="bg-[#0A0D10]/95 backdrop-blur-xl border border-white/10 rounded-xl p-2 flex flex-col gap-1 mt-1 animate-in fade-in slide-in-from-top-2 duration-300">
-                  <a 
+                  <a
                     href="mailto:hi@epicodeit.com"
                     className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-white/5 transition-colors"
                   >
                     <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1">Email Us</span>
                     <span className="text-sm font-medium text-white/90">hi@epicodeit.com</span>
                   </a>
-                  
+
                   <div className="h-px w-full bg-white/5 my-0.5" />
-                  
-                  <a 
-                    href="tel:01673692997" 
+
+                  <a
+                    href="tel:01673692997"
                     className="flex flex-col px-3 py-2.5 rounded-lg hover:bg-primary/10 transition-colors group/call"
                   >
                     <span className="text-[10px] font-mono text-white/50 uppercase tracking-wider mb-1 group-hover/call:text-primary/70 transition-colors">Call Us</span>
