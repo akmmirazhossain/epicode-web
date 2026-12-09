@@ -8,10 +8,10 @@
     "build": "next build",
     "opennext:build": "opennextjs-cloudflare build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "pages:build": "npx @cloudflare/next-on-pages",
-  "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-  "deploy": "opennextjs-cloudflare build && wrangler deploy"
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
