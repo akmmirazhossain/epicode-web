@@ -17,7 +17,7 @@ export default function Home() {
       <TechStack />
       <Projects />
       <FeaturedProduct />
-      <OurUniqueness />
+      {/* <OurUniqueness /> */}
       <SocialProof />
       <CTA />
     </>
